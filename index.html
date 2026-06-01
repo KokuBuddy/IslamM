@@ -5,20 +5,63 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Islam Makhachev</title>
   <style>
+    * { box-sizing: border-box; }
     body {
       font-family: Arial, sans-serif;
-      max-width: 600px;
-      margin: 40px auto;
-      padding: 0 20px;
+      margin: 0;
+      padding: 20px 0;
       line-height: 1.6;
+      text-align: center;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background: linear-gradient(to bottom, #ffffff, #808080);
+    }
+    h1 {
+      text-align: left;
+      white-space: nowrap;
+      font-size: 10.3vw;
+      line-height: 1;
+      transform: scaleY(2.7);
+      transform-origin: left top;
+      margin: 10px 0 0 0;
+      text-transform: uppercase;
+      background: linear-gradient(to bottom, #2a2a2a, #808080);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+    }
+    .fighter-photo {
+      display: block;
+      position: relative;     /* needed so the layering rule below works */
+      z-index: 2;             /* sit IN FRONT of the name */
+      margin: 0 auto;         /* centered */
+      width: 80vw;            /* big, scales with screen... */
+      max-width: 1000px;      /* ...but caps near the photo's real size so it stays SHARP */
+      height: auto;
+    }
+    p {
+      margin: 20px 0 0;
+      padding: 0 20px;
     }
   </style>
 </head>
 <body>
   <h1>Islam Makhachev</h1>
+  <img class="fighter-photo" src="islam.png" alt="Islam Makhachev">
   <p>
     Islam Makhachev is my favorite MMA fighter. He's a great wrestler and
     grappler, and an all-around fighter who can also strike.
   </p>
+
+  <script>
+    // JavaScript = the language that makes a page DO things / react to you.
+    // This watches how far you've scrolled, and blurs the name to match.
+    const title = document.querySelector('h1');     // grab the name
+    window.addEventListener('scroll', () => {        // run this every time you scroll
+      const blur = Math.min(window.scrollY / 25, 12); // more scroll = more blur, capped at 12px
+      title.style.filter = 'blur(' + blur + 'px)';   // apply the blur to the name
+    });
+  </script>
 </body>
 </html>
